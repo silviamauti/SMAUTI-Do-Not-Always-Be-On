@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Today's Reading</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #58624E;
+      color: #F4EFE6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .circle {
+      position: fixed;
+      border-radius: 50%;
+      background-color: rgba(244,239,230,0.10);
+      z-index: -1;
+    }
+
+    .circle-one {
+      width: 260px;
+      height: 260px;
+      top: 70px;
+      left: -120px;
+      animation: driftOne 14s ease-in-out infinite;
+    }
+
+    .circle-two {
+      width: 180px;
+      height: 180px;
+      bottom: 70px;
+      right: -90px;
+      animation: driftTwo 18s ease-in-out infinite;
+    }
+
+    @keyframes driftOne {
+      0% { transform: translate(0px, 0px); }
+      25% { transform: translate(30px, -20px); }
+      50% { transform: translate(60px, 10px); }
+      75% { transform: translate(25px, 25px); }
+      100% { transform: translate(0px, 0px); }
+    }
+
+    @keyframes driftTwo {
+      0% { transform: translate(0px, 0px); }
+      25% { transform: translate(-25px, 20px); }
+      50% { transform: translate(-55px, -10px); }
+      75% { transform: translate(-20px, -25px); }
+      100% { transform: translate(0px, 0px); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .main-card {
+      background-color: rgba(244,239,230,0.08);
+      border: 1px solid rgba(244,239,230,0.22);
+      border-radius: 35px;
+      padding: 50px 35px;
+      max-width: 620px;
+      margin: auto;
+    }
+
+    .soft-badge {
+      background-color: #F4EFE6;
+      color: #58624E;
+    }
+
+    .btn-reading {
+      background-color: #F4EFE6;
+      color: #58624E;
+      border-radius: 55px;
+      padding: 14px;
+      transition: 0.3s;
+      border: none;
+    }
+
+    .btn-reading:hover {
+      background-color: #E4DCCC;
+      color: #58624E;
+    }
+
+    .step-card {
+      border-top: 1px solid rgba(244,239,230,0.35);
+      padding-top: 20px;
+    }
+
+    .step-number {
+      font-size: 14px;
+      opacity: 0.7;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="circle circle-one"></div>
+<div class="circle circle-two"></div>
+
+<div class="container py-5">
+
+  <div class="main-card text-center fade-in" style="animation-delay:.2s;">
+
+    <div class="mb-3">
+      <span class="badge soft-badge">Daily Check-In</span>
+    </div>
+
+    <h1 class="display-5">Today's Reading</h1>
+
+    <p class="mt-3 mb-4">
+      Take a moment for yourself. One thoughtful reading, once a day.
+    </p>
+
+    <p class="mb-4">
+      How do you feel today?
+    </p>
+
+    <div class="d-grid gap-3 col-md-9 mx-auto">
+
+      <a href="reading.html?mood=encouragement" class="btn btn-lg btn-reading">
+        Need encouragement
+      </a>
+
+      <a href="reading.html?mood=overwhelmed" class="btn btn-lg btn-reading">
+        Feeling overwhelmed
+      </a>
+
+      <a href="reading.html?mood=gentle" class="btn btn-lg btn-reading">
+        Want a gentle reminder
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="row text-center mt-5 g-4 fade-in" style="animation-delay:.8s;">
+
+    <div class="col-md-4">
+      <div class="step-card">
+        <p class="step-number">Step One</p>
+        <h2 class="h5">Choose your mood</h2>
+        <p>Start with how you’re feeling.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="step-card">
+        <p class="step-number">Step Two</p>
+        <h2 class="h5">Read one piece</h2>
+        <p>A short reflection, not an endless feed.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="step-card">
+        <p class="step-number">Step Three</p>
+        <h2 class="h5">Step away</h2>
+        <p>End clearly and return tomorrow.</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

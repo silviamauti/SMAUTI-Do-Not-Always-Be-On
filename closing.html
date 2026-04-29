@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Come Back Tomorrow</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #58624E;
+      color: #F4EFE6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .circle {
+      position: fixed;
+      border-radius: 50%;
+      background-color: rgba(244,239,230,0.10);
+      z-index: -1;
+    }
+
+    .circle-one {
+      width: 260px;
+      height: 260px;
+      top: 70px;
+      left: -120px;
+      animation: driftOne 14s ease-in-out infinite;
+    }
+
+    .circle-two {
+      width: 190px;
+      height: 190px;
+      bottom: 70px;
+      right: -90px;
+      animation: driftTwo 18s ease-in-out infinite;
+    }
+
+    @keyframes driftOne {
+      0% { transform: translate(0px, 0px); }
+      25% { transform: translate(30px, -20px); }
+      50% { transform: translate(60px, 10px); }
+      75% { transform: translate(25px, 25px); }
+      100% { transform: translate(0px, 0px); }
+    }
+
+    @keyframes driftTwo {
+      0% { transform: translate(0px, 0px); }
+      25% { transform: translate(-25px, 20px); }
+      50% { transform: translate(-55px, -10px); }
+      75% { transform: translate(-20px, -25px); }
+      100% { transform: translate(0px, 0px); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .closing-card {
+      background-color: rgba(244,239,230,0.08);
+      border: 1px solid rgba(244,239,230,0.22);
+      border-radius: 35px;
+      padding: 55px 35px;
+      max-width: 620px;
+      margin: auto;
+    }
+
+    .btn-reading {
+      background-color: #F4EFE6;
+      color: #58624E;
+      border-radius: 55px;
+      padding: 14px;
+      transition: 0.3s;
+      border: none;
+    }
+
+    .btn-reading:hover {
+      background-color: #E4DCCC;
+      color: #58624E;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="circle circle-one"></div>
+<div class="circle circle-two"></div>
+
+<div class="container py-5">
+
+  <div class="closing-card text-center fade-in" style="animation-delay:.2s;">
+
+    <div style="font-size:46px; margin-bottom:15px;">
+      🌙
+    </div>
+
+    <h1 class="display-6">
+      That’s enough for today.
+    </h1>
+
+    <p class="mt-3 mb-4">
+      You took a moment to pause. Now step away, carry what you need, and come back tomorrow for another reading.
+    </p>
+
+    <a href="index.html" class="btn btn-lg btn-reading">
+      Return home
+    </a>
+
+  </div>
+
+</div>
+
+</body>
+</html>

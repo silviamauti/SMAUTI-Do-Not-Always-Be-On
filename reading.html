@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Reading</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #58624E;
+      color: #F4EFE6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .circle {
+      position: fixed;
+      border-radius: 50%;
+      background-color: rgba(244,239,230,0.10);
+      z-index: -1;
+    }
+
+    .circle-one {
+      width: 240px;
+      height: 240px;
+      top: 70px;
+      right: -110px;
+      animation: driftOne 14s ease-in-out infinite;
+    }
+
+    .circle-two {
+      width: 170px;
+      height: 170px;
+      bottom: 70px;
+      left: -90px;
+      animation: driftTwo 18s ease-in-out infinite;
+    }
+
+    @keyframes driftOne {
+      0% { transform: translate(0px, 0px); }
+      25% { transform: translate(-30px, -20px); }
+      50% { transform: translate(-60px, 10px); }
+      75% { transform: translate(-25px, 25px); }
+      100% { transform: translate(0px, 0px); }
+    }
+
+    @keyframes driftTwo {
+      0% { transform: translate(0px, 0px); }
+      25% { transform: translate(25px, 20px); }
+      50% { transform: translate(55px, -10px); }
+      75% { transform: translate(20px, -25px); }
+      100% { transform: translate(0px, 0px); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .reading-card {
+      background-color: #F4EFE6;
+      color: #58624E;
+      border-radius: 35px;
+      padding: 50px 35px;
+      max-width: 650px;
+      margin: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+    }
+
+    .soft-badge {
+      background-color: #F4EFE6;
+      color: #58624E;
+    }
+
+    .small-icon {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .btn-reading {
+      background-color: #F4EFE6;
+      color: #58624E;
+      border-radius: 55px;
+      padding: 14px;
+      transition: 0.3s;
+      border: none;
+    }
+
+    .btn-reading:hover {
+      background-color: #E4DCCC;
+      color: #58624E;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="circle circle-one"></div>
+<div class="circle circle-two"></div>
+
+<div class="container py-5">
+
+  <div class="text-center mb-4 fade-in" style="animation-delay:.2s;">
+    <span class="badge soft-badge">Your Reading</span>
+  </div>
+
+  <div class="reading-card text-center fade-in" style="animation-delay:.4s;">
+
+    <div class="small-icon" id="icon">☀️</div>
+
+    <h1 class="h3 mb-4" id="title">A small reminder</h1>
+
+    <p class="fs-5" id="reading">
+      You do not need to solve everything at once. Start with one small thing, then let that be enough for today.
+    </p>
+
+  </div>
+
+  <div class="text-center mt-4 fade-in" style="animation-delay:.8s;">
+
+    <div class="d-grid gap-2 col-md-4 mx-auto">
+      <a href="closing.html" class="btn btn-lg btn-reading">
+        I’m done for today
+      </a>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  const readings = {
+    encouragement: {
+      icon: "☀️",
+      title: "Keep going gently",
+      text: "You are allowed to move slowly and still be moving forward. Progress does not have to be loud to be real."
+    },
+
+    overwhelmed: {
+      icon: "☁️",
+      title: "Take one thing at a time",
+      text: "You do not need to carry the whole day at once. Pause, breathe, and choose the next smallest step."
+    },
+
+    gentle: {
+      icon: "🌿",
+      title: "A gentle reminder",
+      text: "You are not behind for needing rest. Some days ask you to do less, and that can still be enough."
+    }
+  };
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const mood = urlParams.get("mood");
+
+  if (readings[mood]) {
+    document.getElementById("icon").innerHTML = readings[mood].icon;
+    document.getElementById("title").innerHTML = readings[mood].title;
+    document.getElementById("reading").innerHTML = readings[mood].text;
+  }
+</script>
+
+</body>
+</html>
